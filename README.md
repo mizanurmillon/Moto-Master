@@ -12,14 +12,14 @@
 
 ## Installation 🤷‍♂
 
-To Install & Run This Project You Have To Follow Thoose Following Steps:
+To Install & Run This Project You Have To Follow Those Following Steps:
 
 ```sh
-git clone https://github.com/mizanurmillon/Laravel-Stater-Kit-Skote.git
+git clone https://github.com/Webgenius0/mauropellegrini_laravel.git
 ```
 
 ```sh
-cd Laravel-Stater-Kit-Skote
+cd mauropellegrini_laravel
 ```
 
 ```sh
