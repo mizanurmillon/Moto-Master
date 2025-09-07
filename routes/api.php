@@ -3,9 +3,11 @@
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\EventController;
+use App\Http\Controllers\Api\NewsFeedController;
 use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\TravelDiaryController;
 use App\Http\Controllers\Api\UserController;
+use App\Models\NewsFeed;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -77,7 +79,13 @@ Route::group(['middleware' => ['jwt.verify']], function () {
         Route::get('/travel-diary/{id}', 'show');
         Route::post('/travel-diary/{id}/update', 'update');
         Route::delete('/travel-diary/{id}/delete', 'destroy');
+    });
 
+    //News Feed Routes Here
+    Route::controller(NewsFeedController::class)->group(function () {
+        Route::get('/news-feeds', 'index');
+        Route::post('/news-feeds/create', 'store');
+        Route::get('/news-feed/{id}', 'show');
     });
 
 });
