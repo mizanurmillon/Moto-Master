@@ -1,10 +1,12 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\Auth\LoginController;
-use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\Auth\RegisterController;
+use App\Http\Controllers\Api\EventController;
+use App\Http\Controllers\Api\SocialAuthController;
+use App\Http\Controllers\Api\TravelDiaryController;
+use App\Http\Controllers\Api\UserController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -58,6 +60,24 @@ Route::group(['middleware' => ['jwt.verify']], function () {
         Route::post('/password/change', 'passwordChange');
         Route::post('/logout', 'logoutUser');
         Route::delete('/delete', 'deleteUser');
+    });
+
+
+    //Event Routes Here
+    Route::controller(EventController::class)->group(function () {
+        Route::get('/events', 'index');
+        Route::post('/events/create', 'store');
+        Route::get('/my-events', 'myEvents');
+    });
+
+    //Travel Diary Routes Here
+    Route::controller(TravelDiaryController::class)->group(function () {
+        Route::get('/travel-diaries', 'index');
+        Route::post('/travel-diaries/create', 'store');
+        Route::get('/travel-diary/{id}', 'show');
+        Route::post('/travel-diary/{id}/update', 'update');
+        Route::delete('/travel-diary/{id}/delete', 'destroy');
+
     });
 
 });
