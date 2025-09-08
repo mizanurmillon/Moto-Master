@@ -15,7 +15,7 @@ class NewsFeedController extends Controller
     
     public function index()
     {
-        $data = NewsFeed::with('user:id,name,avatar','images')->get();
+        $data = NewsFeed::with('user:id,name,avatar','images')->withCount('likes')->withCount('comments')->latest()->get();
 
         if ($data->isEmpty()) {
             return $this->error([], 'No news feeds found', 404);
@@ -68,7 +68,7 @@ class NewsFeedController extends Controller
 
     public function show($id)
     {
-        $data = NewsFeed::with('user:id,name,avatar','images')->find($id);
+        $data = NewsFeed::with('user:id,name,avatar','images','comments.user:id,name,avatar')->withCount('likes')->withCount('comments')->find($id);
 
         if (!$data) {
             return $this->error([], 'News Feed not found', 404);

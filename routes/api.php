@@ -1,14 +1,16 @@
 <?php
 
-use App\Http\Controllers\Api\Auth\LoginController;
-use App\Http\Controllers\Api\Auth\RegisterController;
-use App\Http\Controllers\Api\EventController;
-use App\Http\Controllers\Api\NewsFeedController;
-use App\Http\Controllers\Api\SocialAuthController;
-use App\Http\Controllers\Api\TravelDiaryController;
-use App\Http\Controllers\Api\UserController;
 use App\Models\NewsFeed;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\LikeController;
+use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\EventController;
+use App\Http\Controllers\Api\CommentController;
+use App\Http\Controllers\Api\NewsFeedController;
+use App\Http\Controllers\Api\Auth\LoginController;
+use App\Http\Controllers\Api\SocialAuthController;
+use App\Http\Controllers\Api\TravelDiaryController;
+use App\Http\Controllers\Api\Auth\RegisterController;
 
 /*
 |--------------------------------------------------------------------------
@@ -86,6 +88,14 @@ Route::group(['middleware' => ['jwt.verify']], function () {
         Route::get('/news-feeds', 'index');
         Route::post('/news-feeds/create', 'store');
         Route::get('/news-feed/{id}', 'show');
+    });
+
+    Route::controller(LikeController::class)->group(function () {
+        Route::post('/like/{id}', 'like');
+    });
+
+    Route::controller(CommentController::class)->group(function () {
+        Route::post('/comment/{id}', 'comment');
     });
 
 });
