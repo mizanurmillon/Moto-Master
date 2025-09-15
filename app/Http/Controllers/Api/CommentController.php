@@ -19,7 +19,7 @@ class CommentController extends Controller
         ]);
 
         if ($validator->fails()) {
-            return $this->error($validator->errors()->first(), 400);
+            return $this->error($validator->errors(), $validator->errors()->first(), 400);
         }
 
         $user = auth()->user();
