@@ -1,16 +1,18 @@
 <?php
 
-use App\Models\NewsFeed;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\LikeController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\CommentController;
 use App\Http\Controllers\Api\NewsFeedController;
+use App\Http\Controllers\Api\RidePlanController;
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\TravelDiaryController;
+use App\Http\Controllers\Api\UserLanguageController;
 use App\Http\Controllers\Api\Auth\RegisterController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -66,6 +68,11 @@ Route::group(['middleware' => ['jwt.verify']], function () {
         Route::delete('/delete', 'deleteUser');
     });
 
+    //set user language
+    Route::controller(UserLanguageController::class)->group(function () {
+        Route::post('/language/set', 'setLanguage');
+    });
+
 
     //Event Routes Here
     Route::controller(EventController::class)->group(function () {
@@ -96,6 +103,13 @@ Route::group(['middleware' => ['jwt.verify']], function () {
 
     Route::controller(CommentController::class)->group(function () {
         Route::post('/comment/{id}', 'comment');
+    });
+
+    //Ride Plan Routes Here
+    Route::controller(RidePlanController::class)->group(function () {
+        Route::get('/ride-plans', 'index');
+        Route::post('/ride-plans/create', 'store');
+        Route::get('/ride-plan/{id}', 'show');
     });
 
 });

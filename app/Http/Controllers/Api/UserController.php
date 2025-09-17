@@ -23,7 +23,7 @@ class UserController extends Controller
     public function userData()
     {
 
-        $user = User::select(['id', 'name', 'email', 'country', 'role', 'avatar', 'created_at'])->find(auth()->user()->id);
+        $user = User::with('language')->select(['id', 'name', 'email', 'country', 'role', 'avatar', 'created_at'])->find(auth()->user()->id);
 
         if (!$user) {
             return $this->error([], 'User Not Found', 404);

@@ -62,4 +62,9 @@ class User extends Authenticatable implements JWTSubject
         'id' => 'integer',
     ];
 
+    public function language()
+    {
+        return $this->hasOne(UserLanguage::class);
+    }
+
 }
