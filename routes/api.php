@@ -1,17 +1,20 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\LikeController;
-use App\Http\Controllers\Api\UserController;
-use App\Http\Controllers\Api\EventController;
+use App\Http\Controllers\Api\Auth\LoginController;
+use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\CommentController;
+use App\Http\Controllers\Api\EventController;
+use App\Http\Controllers\Api\LeaderboardController;
+use App\Http\Controllers\Api\LikeController;
 use App\Http\Controllers\Api\NewsFeedController;
 use App\Http\Controllers\Api\RidePlanController;
-use App\Http\Controllers\Api\Auth\LoginController;
+use App\Http\Controllers\Api\RouteController;
 use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\TravelDiaryController;
+use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\UserLanguageController;
-use App\Http\Controllers\Api\Auth\RegisterController;
+use Illuminate\Support\Facades\Route;
+
 
 
 /*
@@ -111,5 +114,13 @@ Route::group(['middleware' => ['jwt.verify']], function () {
         Route::post('/ride-plans/create', 'store');
         Route::get('/ride-plan/{id}', 'show');
     });
+
+    //Route Leader board here
+    Route::controller(LeaderboardController::class)->group(function () {
+        Route::get('/leader-board', 'index');
+    });
+
+    
+    Route::get('/route', [RouteController::class, 'getRoute']);
 
 });
