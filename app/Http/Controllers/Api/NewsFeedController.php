@@ -15,7 +15,26 @@ class NewsFeedController extends Controller
     
     public function index()
     {
+        $user = auth()->user();
+
+        if (!$user) {
+            return $this->error([], 'User not found', 404);
+        }
+
         $data = NewsFeed::with('user:id,name,avatar','images')->withCount('likes')->withCount('comments')->latest()->get();
+
+        $is_liked = false;
+
+        foreach ($data as $feed) {
+            foreach ($feed->likes as $like) {
+                if ($like->user_id == $user->id) {
+                    $is_liked = true;
+                    break;
+                }
+            }
+            $feed->is_liked = $is_liked;
+            $is_liked = false;
+        }
 
         if ($data->isEmpty()) {
             return $this->error([], 'No news feeds found', 404);
@@ -68,7 +87,23 @@ class NewsFeedController extends Controller
 
     public function show($id)
     {
+        $user = auth()->user();
+
+        if (!$user) {
+            return $this->error([], 'User not found', 404);
+        }
+
         $data = NewsFeed::with('user:id,name,avatar','images','comments.user:id,name,avatar')->withCount('likes')->withCount('comments')->find($id);
+
+        $is_liked = false;
+
+        foreach ($data->likes as $like) {
+            if ($like->user_id == $user->id) {
+                $is_liked = true;
+                break;
+            }
+        }
+        $data->is_liked = $is_liked;
 
         if (!$data) {
             return $this->error([], 'News Feed not found', 404);
