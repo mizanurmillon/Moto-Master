@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Auth\RegisterController;
 use App\Http\Controllers\Api\CommentController;
 use App\Http\Controllers\Api\EventController;
+use App\Http\Controllers\Api\EventViewController;
 use App\Http\Controllers\Api\LeaderboardController;
 use App\Http\Controllers\Api\LikeController;
 use App\Http\Controllers\Api\NewsFeedController;
@@ -82,6 +83,10 @@ Route::group(['middleware' => ['jwt.verify']], function () {
         Route::get('/events', 'index');
         Route::post('/events/create', 'store');
         Route::get('/my-events', 'myEvents');
+    });
+
+    Route::controller(EventViewController::class)->group(function () {
+        Route::get('/event-view/{id}', 'eventView');
     });
 
     //Travel Diary Routes Here

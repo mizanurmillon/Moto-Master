@@ -16,7 +16,7 @@ class EventController extends Controller
     public function index()
     {
 
-        $events = Event::with('user:id,name,avatar', 'images')->get();
+        $events = Event::with('user:id,name,avatar', 'images')->withCount('views')->latest()->get();
 
         if ($events->isEmpty()) {
             return $this->error([], 'No events found', 404);
@@ -80,7 +80,7 @@ class EventController extends Controller
             return $this->error([], 'User not found', 404);
         }
 
-        $events = Event::with('images')->where('user_id', $user->id)->get();
+        $events = Event::with('images')->withCount('views')->where('user_id', $user->id)->latest()->get();
 
         if ($events->isEmpty()) {
             return $this->error([], 'No events found for this user', 404);
